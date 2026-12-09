@@ -1,4 +1,6 @@
- on:
+  name: OneQueue Scan
+
+  on:
     push:
       branches: [master]
     pull_request:
@@ -26,8 +28,7 @@
             KEY: ${{ secrets.ONEQUEUE_API_KEY }}
           run: |
             echo "key length: ${#KEY}, prefix: ${KEY:0:8}"
-            curl -sS -i --http1.1 -m 20 -X POST https://api.onequeue.dev/v1/uploads -H "Authorization: Bearer $KEY" -H "Content-Type: application/gzip" -H
-  "User-Agent: probe" --data-binary 'x' | head -25
+            curl -sS -i --http1.1 -m 20 -X POST https://api.onequeue.dev/v1/uploads -H "Authorization: Bearer $KEY" -H "Content-Type: application/gzip" -H "User-Agent: probe" --data-binary 'x' | head -25
 
         - name: OneQueue Scan
           uses: onequeuedev/onequeue@v1
