@@ -2,7 +2,7 @@ name: OneQueue Scan
 
 on:
   push:
-    branches: [main] # your default branch. Add every branch you want scanned, e.g. [main, staging]
+    branches: [master] # your default branch. Add every branch you want scanned, e.g. [main, staging]
   pull_request:
   schedule:
     - cron: '0 3 * * *' # every day at 03:00 UTC: new vulnerabilities in code that did not change
